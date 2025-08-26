@@ -1,0 +1,153 @@
+<style>
+.hover-instruction-banner {
+    background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+    border: 2px solid #2c5aa0;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin: 15px 0;
+    text-align: center;
+    font-size: 16px;
+    color: #2c5aa0;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(44, 90, 160, 0.1);
+}
+
+.hover-instruction-banner .icon {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+.product-name {
+    cursor: pointer;
+    position: relative;
+    color: #2c5aa0 !important;
+    text-decoration: underline;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.product-name:hover {
+    background-color: #e6f3ff;
+    color: #1a4480 !important;
+    text-decoration: underline;
+    font-weight: 700;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(44, 90, 160, 0.3);
+    border: 2px solid #2c5aa0;
+}
+
+.product-name::after {
+    content: '';
+    margin-left: 8px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.product-name:hover::after {
+    opacity: 1;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.product-name {
+    animation: pulse 2s infinite;
+}
+
+.product-name:hover {
+    animation: none;
+}
+
+.product-image-overlay {
+    position: fixed;
+    width: 350px;
+    height: auto;
+    background: white;
+    border: 3px solid #2c5aa0;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(44, 90, 160, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1000;
+    padding: 15px;
+    pointer-events: none;
+    transform: scale(0.8) translateY(-20px);
+}
+
+.product-image-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1) translateY(0);
+}
+
+.product-image-overlay img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+
+.product-image-overlay .image-caption {
+    text-align: center;
+    font-weight: 700;
+    color: #2c5aa0;
+    margin-top: 12px;
+    font-size: 16px;
+    padding: 8px;
+    background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+    border-radius: 6px;
+    border: 1px solid #2c5aa0;
+}
+</style>
+
+<script>
+function showProductImage(productKey) {
+    const overlay = document.getElementById('productImageOverlay');
+    const img = document.getElementById('productImage');
+    const caption = document.getElementById('productCaption');
+    
+    // Get image data from the hovered element
+    const hoveredElement = event.target;
+    const imageUrl = hoveredElement.getAttribute('data-image-url');
+    const productName = hoveredElement.getAttribute('data-product-name');
+    
+    console.log('Hovering over:', productName, 'Image URL:', imageUrl);
+    
+    if (imageUrl) {
+        // Position the overlay next to the hovered element
+        const rect = hoveredElement.getBoundingClientRect();
+        overlay.style.left = (rect.right + 20) + 'px';
+        overlay.style.top = rect.top + 'px';
+        
+        img.src = imageUrl;
+        img.alt = productName;
+        caption.textContent = productName;
+        overlay.classList.add('show');
+        
+        // Add error handling for images that fail to load
+        img.onerror = function() {
+            console.error('Failed to load image:', imageUrl);
+            caption.textContent = productName + ' (Image failed to load)';
+        };
+        
+        img.onload = function() {
+            console.log('Image loaded successfully:', imageUrl);
+        };
+    } else {
+        console.log('No image URL found for:', productName);
+    }
+}
+
+function hideProductImage() {
+    const overlay = document.getElementById('productImageOverlay');
+    overlay.classList.remove('show');
+}
+</script>
